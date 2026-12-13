@@ -1,12 +1,12 @@
 # Spotify Fullscreen Skin for Spotifast
 
-A **cover-only fullscreen skin** (`.wmz`) for [Spotifast](https://github.com/crmne/spotifast) styled after Spotify Desktop's fullscreen mode — **no lyrics**, just your album artwork, track info, and full playback controls.
+A **cover-only fullscreen skin** (`.wmz`) for [Spotifast](https://github.com/crmne/spotifast) styled after Spotify Desktop's fullscreen mode — **no lyrics**, just your album artwork, track info, full playback controls, and a **built-in background color picker** to match any theme.
 
-| Centered Layout (Default) | Classic Spotify Desktop Layout |
-| :---: | :---: |
-| ![Centered Layout](docs/preview-centered.png) | ![Spotify Desktop Layout](docs/preview-desktop.png) |
+| Centered + Color Picker | Classic Spotify Desktop (Midnight Blue) | Auto Light Mode (Pastel Pink) |
+| :---: | :---: | :---: |
+| ![Centered Layout](docs/preview-centered.png) | ![Spotify Desktop Layout](docs/preview-desktop.png) | ![Light Pink Theme](docs/preview-light-pink.png) |
 
-Click the small layout icon in the **bottom-left corner** to switch between the two layouts anytime — your choice is saved automatically.
+Click the two subtle icons in the **bottom-left corner** to switch layouts or pick any background color — your choices are saved automatically.
 
 ---
 
@@ -30,6 +30,7 @@ Works on **Windows, macOS, and Linux** (Spotifast `0.17.0` or newer).
 
 3. **Use it:**
    * Press **`Ctrl+M`** (`Cmd+Shift+M` on macOS) to enter the cover-only fullscreen view.
+   * Click the **palette icon** in the bottom-left corner to choose a background preset or type any hex color (like `#000000`, `#ff85b3`, `#1e1e2e`, `#ffffff`) or color name (`black`, `pink`, `blue`, `white`).
    * Press **`Esc`**, **`Ctrl+M`**, or click the **bottom-right exit icon** to return to the main Spotifast window.
 
 ---
@@ -37,9 +38,14 @@ Works on **Windows, macOS, and Linux** (Spotifast `0.17.0` or newer).
 ## Features & Controls
 
 * **Cover-only display** — No lyrics, no error messages when lyrics are missing.
+* **Built-in background color picker (v1.1+):**
+  * **10 one-click presets:** Charcoal (default), Pure Black (`#000000` OLED), Midnight Blue, Deep Purple, Forest, Nord, Crimson, Pastel Pink, Sky Blue, and Pure White (`#ffffff`).
+  * **Any custom color:** Type any hex code (`#RRGGBB`, `#RGB`) or CSS color name (`pink`, `blue`, `lavender`, `navy`, `white`…) and press `Enter` (or click **Apply**).
+  * **Gradient vs Flat toggle:** Switch between a soft ambient vignette and a pure flat solid color.
+  * **Automatic Dark / Light contrast:** On light backgrounds (white, pastel pink, sky blue, etc.), text, sliders, and icons automatically switch to dark ink for crisp readability.
 * **Two switchable layouts** — Centered large artwork or Classic Spotify Desktop (cover on the left, bold typography on the right).
 * **Spotify-style bottom bar** — Full-width clickable/draggable seek bar (turns Spotify green `#1DB954` on hover), elapsed & total time, Shuffle, Previous, Play/Pause, Next, Repeat, Mute, and Volume slider.
-* **Keyboard shortcuts** — `Esc` / `Ctrl+M` to exit, `Space` to play/pause, `Ctrl+←` / `Ctrl+→` for previous/next, `M` to mute, `S` for shuffle, `R` for repeat.
+* **Keyboard shortcuts** — `Esc` closes the color picker (or exits fullscreen), `Ctrl+M` exits fullscreen, `Space` plays/pauses, `Ctrl+←` / `Ctrl+→` skips tracks, `M` mutes, `S` toggles shuffle, `R` toggles repeat.
 * **100% sandboxed** — Uses Spotifast's built-in Windows Media Player skin engine (no forks, no patches, no external apps).
 
 ---
@@ -48,7 +54,7 @@ Works on **Windows, macOS, and Linux** (Spotifast `0.17.0` or newer).
 
 * **Mini player slot:** Because this is a WMP skin, it opens via Spotifast's mini player (`Ctrl+M`) and replaces your active mini player skin while selected.
 * **Window size & OS top bar:** Spotifast's skin engine creates a borderless window at the skin's declared resolution rather than a native OS fullscreen surface. On some Linux desktops (like GNOME/Wayland), the top panel may stay visible unless you toggle fullscreen with your window manager (on Ubuntu/GNOME you can bind `Alt+F11` with `gsettings set org.gnome.desktop.wm.keybindings toggle-fullscreen "['<Alt>F11']"`).
-* **Background:** Uses a smooth dark Spotify ambient gradient rather than a live blurred cover backdrop (which WMP skins cannot generate dynamically).
+* **No live blurred album-art backdrop:** Spotifast's WMP skin engine does not expose a blur filter or extracted album-art palette colors to skins, which is why the skin provides a built-in color picker instead.
 
 ---
 
@@ -61,7 +67,7 @@ pip install pillow
 python3 build_skin.py --width 2560 --height 1080
 ```
 
-Add `--install` to copy the generated skin directly into Spotifast's skins folder:
+You can also set a default startup color (`--bg "#000000" --flat`) or pass `--install` to copy directly into Spotifast's skins folder:
 
 ```bash
 python3 build_skin.py --width 1920 --height 1080 --install
